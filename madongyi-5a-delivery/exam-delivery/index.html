@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人交付页 ·《新媒体技术应用》期末实操</title>
+<style>
+  :root{
+    --blue:#2f5fd0; --purple:#7a4fd0; --orange:#e8893a;
+    --ink:#1c2333; --sub:#6b7385; --line:#e6e9f2; --bg:#f5f7fc; --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;}
+  a{color:var(--blue);text-decoration:none;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 64px;}
+
+  /* 顶部 */
+  header.hero{background:linear-gradient(120deg,#2f5fd0 0%,#5b4fd6 55%,#7a4fd0 100%);color:#fff;padding:46px 20px 40px;}
+  .hero-inner{max-width:980px;margin:0 auto;}
+  .hero .kicker{font-size:14px;letter-spacing:2px;opacity:.85;margin:0 0 8px;}
+  .hero h1{font-size:30px;margin:0 0 10px;line-height:1.35;}
+  .hero p{margin:0;opacity:.92;font-size:15px;}
+
+  /* 考生信息卡 */
+  .id-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;
+           margin:-26px auto 0;position:relative;box-shadow:0 10px 30px rgba(47,95,208,.10);
+           display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .id-item .label{font-size:13px;color:var(--sub);margin-bottom:4px;}
+  .id-item .value{font-size:18px;font-weight:700;}
+  .id-item .value.todo{color:#d9534f;}
+  @media(max-width:640px){.id-card{grid-template-columns:1fr;gap:12px;}.hero h1{font-size:23px;}}
+
+  /* 导航 */
+  nav.toc{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px;}
+  nav.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600;}
+  nav.toc a:hover{border-color:var(--blue);color:var(--blue);}
+
+  section.block{background:var(--card);border:1px solid var(--line);border-radius:16px;
+                padding:28px 30px;margin-top:22px;box-shadow:0 4px 16px rgba(28,35,51,.05);}
+  .sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--bg);padding-bottom:14px;margin-bottom:20px;}
+  .badge{background:var(--blue);color:#fff;border-radius:10px;padding:4px 12px;font-size:14px;font-weight:700;}
+  .badge.base{background:var(--orange);}
+  .sec-head h2{font-size:21px;margin:0;}
+  .sec-head .score{margin-left:auto;color:var(--sub);font-size:14px;}
+  h3.sub{font-size:16px;margin:24px 0 12px;padding-left:10px;border-left:4px solid var(--blue);}
+  h3.sub.purple{border-color:var(--purple);}
+  h3.sub.orange{border-color:var(--orange);}
+
+  figure{margin:0 0 8px;}
+  .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fafbff;}
+  .shot img{display:block;width:100%;height:auto;}
+  .ph{display:none;min-height:220px;flex-direction:column;align-items:center;justify-content:center;
+      gap:8px;text-align:center;color:var(--sub);padding:30px;border:2px dashed #c4cde6;border-radius:12px;background:#fbfcff;}
+  .ph .big{font-size:15px;font-weight:700;color:#8a93ad;}
+  .ph code{background:#eef2fc;color:var(--blue);padding:2px 8px;border-radius:6px;font-size:13px;}
+  img.broken{display:none;}
+  img.broken + .ph{display:flex;}
+  figcaption{font-size:13px;color:var(--sub);margin-top:8px;}
+
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
+  a.btn{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff !important;
+        padding:9px 20px;border-radius:10px;font-size:14px;font-weight:600;}
+  a.btn.ghost{background:#fff;color:var(--blue) !important;border:1px solid var(--blue);}
+  a.btn:hover{opacity:.92;}
+
+  .note-box{background:#f6f8ff;border:1px solid #dfe6fb;border-left:4px solid var(--blue);
+            border-radius:10px;padding:16px 20px;font-size:15px;}
+  .note-box .words{margin:0;}
+  .word-count{font-size:12px;color:var(--sub);margin-top:8px;}
+
+  table.files{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;}
+  table.files th,table.files td{border:1px solid var(--line);padding:9px 12px;text-align:left;}
+  table.files th{background:#f0f3fb;}
+  table.files td.ok{color:#1a9e57;font-weight:700;}
+
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:34px;}
+  @media print{
+    header.hero{padding:24px;} .btn-row,nav.toc{display:none;}
+    section.block{box-shadow:none;break-inside:avoid;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">FINAL PRACTICAL EXAM · 个人交付页</p>
+    <h1>《新媒体技术应用》期末实操考核</h1>
+    <p>过程性截图与最终成品 · 按题号分区陈列 · 可在线预览 / 一键下载</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 考生信息 ============ -->
+  <div class="id-card">
+    <div class="id-item">
+      <div class="label">姓名</div>
+      <!-- 替换为真实姓名；信息图标题/署名中需包含姓名中的两个字 -->
+      <div class="value">马东仪</div>
+    </div>
+    <div class="id-item">
+      <div class="label">班级</div>
+      <div class="value">26 市营升本 1 班</div>
+    </div>
+    <div class="id-item">
+      <div class="label">学号</div>
+      <!-- 替换为真实学号 -->
+      <div class="value">2026301010127</div>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <a href="#ticket">抽题凭条</a>
+    <a href="#q5a">5A · 课程知识信息图（25分）</a>
+  </nav>
+
+  <!-- ============ 抽题凭条 ============ -->
+  <section class="block" id="ticket">
+    <div class="sec-head">
+      <span class="badge">必交</span>
+      <h2>抽题凭条截图</h2>
+    </div>
+    <figure>
+      <div class="shot">
+        <img src="images/03-ticket.png" alt="期末实操考核抽题凭条"
+             style="max-width:560px;margin:0 auto;background:#fff;"
+             onerror="this.classList.add('broken')">
+        <div class="ph">
+          <div class="big">请放入「抽题凭条截图」</div>
+          <div>将图片命名为 <code>03-ticket.png</code>，放到 <code>images</code> 文件夹后刷新本页</div>
+        </div>
+      </div>
+      <figcaption>A 卷组合①：2B 声音名片全案（综合题 50 分）＋5A 课程知识信息图（基础题 25 分）＋9A 扫图出惊喜（基础题 25 分），合计 100 分；抽题时间 2026-12-29 15:01:18。凭学号再次进入可查看相同结果。</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ 5A 题 ============ -->
+  <section class="block" id="q5a">
+    <div class="sec-head">
+      <span class="badge base">5A · 基础题</span>
+      <h2>课程知识信息图</h2>
+      <span class="score">满分 25 分</span>
+    </div>
+
+    <!-- 最终成品 -->
+    <h3 class="sub">一、最终成品：课程知识归纳信息图（横版）</h3>
+    <figure>
+      <div class="shot">
+        <img src="images/01-infographic.png" alt="5A 课程知识信息图成品（横版）"
+             onerror="this.classList.add('broken')">
+        <div class="ph" style="aspect-ratio:16/9;min-height:300px;">
+          <div class="big">请放入「信息图成品 PNG/JPG」</div>
+          <div>命名为 <code>01-infographic.png</code>（或修改本页 img 文件名），放到 <code>images</code> 文件夹</div>
+          <div style="font-size:13px;">要求：横版 · 10 个以上知识点 · 三分组 · 标题或署名含本人姓名两字</div>
+        </div>
+      </div>
+      <figcaption>▲ 横版课程知识信息图，点击下方按钮可下载原图。</figcaption>
+    </figure>
+    <div class="btn-row">
+      <a class="btn" href="images/01-infographic.png" download="5A课程知识信息图.png">⬇ 下载信息图成品</a>
+      <a class="btn ghost" href="images/01-infographic.png" target="_blank" rel="noopener">在新窗口查看大图</a>
+    </div>
+
+    <!-- 过程截图 -->
+    <h3 class="sub purple">二、过程性截图：信息图生成 / 排版过程</h3>
+    <figure>
+      <div class="shot">
+        <img src="images/02-process.png" alt="信息图生成与排版过程截图"
+             style="max-width:430px;margin:0 auto;background:#fff;"
+             onerror="this.classList.add('broken')">
+        <div class="ph" style="aspect-ratio:16/9;min-height:260px;">
+          <div class="big">请放入「生成/排版过程截图」</div>
+          <div>命名为 <code>02-process.png</code>，放到 <code>images</code> 文件夹</div>
+          <div style="font-size:13px;">需能看到 Kimi / 即梦 / 创客贴等工具界面或排版过程</div>
+        </div>
+      </div>
+      <figcaption>▲ 信息图生成或排版过程截图 1 张。</figcaption>
+    </figure>
+    <div class="btn-row">
+      <a class="btn" href="images/02-process.png" download="5A排版过程截图.png">⬇ 下载过程截图</a>
+    </div>
+
+    <!-- 设计说明 -->
+    <h3 class="sub orange">三、100 字设计说明</h3>
+    <div class="note-box">
+      <p class="words" id="noteText">本图按“内容生产—沉浸体验—运营变现”主线，将 13 个知识点归入三栏：从 AI 写作、绘图、音乐、剪辑，到 AR/VR 与零代码制作，再到传播裂变、数据复盘与商业变现。三色分区配统一图标，呈现从创作到体验再到变现的完整链路。</p>
+      <div class="word-count">约 100 字 · 可在 <code>files/5A设计说明.docx</code> 中修改</div>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="files/5A设计说明.docx" download>⬇ 下载设计说明 Word</a>
+      <a class="btn ghost" href="files/5A设计说明.txt" download>下载 TXT 版</a>
+    </div>
+
+    <!-- 物料清单 -->
+    <h3 class="sub">四、本小题提交物料清单</h3>
+    <table class="files">
+      <thead><tr><th>物料</th><th>要求</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td>信息图成品</td><td>横版 JPG/PNG，≥10 知识点，分组清晰，署名含姓名两字</td><td class="ok">已放入（Kimi 生成）</td></tr>
+        <tr><td>过程性截图</td><td>生成/排版过程截图 1 张</td><td class="ok">已放入（Kimi 对话过程）</td></tr>
+        <tr><td>设计说明</td><td>100 字左右，解释信息架构</td><td class="ok">已就绪（可改）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!--
+    ============ 如有其他题号（如 5B），复制下面整个 section 并改题号 ============
+    <section class="block" id="q5b"> ... 过程截图 + 成品 ... </section>
+  -->
+
+  <footer>
+    <p>《新媒体技术应用》期末实操考核 · 个人交付页 ｜ 姓名：马东仪 ｜ 学号：2026301010127</p>
+    <p>本页面为静态网页，可部署于 Netlify Drop / Vercel / GitHub Pages，链接公开可访问。</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+2B 声音名片全案 · Suno / Mureka 主题曲生成提示
+姓名：马东仪　班级：26市营升本1班　学号：2026301010127
+
+歌曲名称：拾光咖啡的清晨
+歌手性别：女声（或随机）
+风格描述（Style）：
+warm retro jazz pop, gentle piano, acoustic guitar, soft brushed drums, slow tempo, cozy coffee shop, nostalgic, 30-60s, loopable
+
+歌词（Lyrics）：
+[Verse]
+清晨第一缕光 落在老木窗
+一杯醇香慢慢淌 拾光为你留位旁
+
+[Chorus]
+拾光咖啡 一周年的香
+第二杯半价 快乐成双
+爵士夜里 老旋律轻唱
+推开这扇门 把时光慢慢品尝
+
+操作：填入后点「开始创作」，生成完成后下载 MP3，并截取带歌名/歌词/播放条的结果页。

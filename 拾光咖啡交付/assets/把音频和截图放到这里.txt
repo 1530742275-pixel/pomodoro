@@ -1,0 +1,17 @@
+请把以下文件按命名放入本 assets 文件夹（与 poster.png 同级）：
+
+必交音频：
+  theme.mp3         Suno 主题曲（30–60秒，可循环）
+  tts.mp3           剪映 TTS 口播（约30秒）
+
+必交截图：
+  suno.png          Suno 主题曲生成界面截图
+  jianying.png      剪映 TTS 朗读生成界面截图
+  poster-edit.png   有声海报贴二维码的合成过程截图
+  chouti.png        抽题凭条截图
+
+海报：
+  poster.png        已生成（贴真实二维码后的最终版可直接覆盖本文件）
+
+放好后打开上一级的 index.html 检查，再把整个文件夹拖到
+https://app.netlify.com/drop 部署。

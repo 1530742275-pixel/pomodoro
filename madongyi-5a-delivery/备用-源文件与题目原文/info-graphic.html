@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1600px;height:900px;overflow:hidden;}
+  body{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;
+       background:#eef1f8;color:#1c2333;-webkit-font-smoothing:antialiased;line-height:1.4;}
+  .canvas{width:1600px;height:900px;padding:26px 40px 22px;display:flex;flex-direction:column;overflow:hidden;
+          background:radial-gradient(1200px 480px at 82% -12%,#e7ecff 0%,rgba(231,236,255,0) 60%),#f6f8fd;}
+
+  /* ===== 顶部 ===== */
+  header{display:flex;align-items:flex-end;justify-content:space-between;flex:none;margin-bottom:16px;}
+  .title-wrap .kicker{font-size:14px;letter-spacing:4px;color:#7a84a3;font-weight:700;margin-bottom:6px;}
+  .title-wrap h1{font-size:36px;font-weight:900;letter-spacing:1px;line-height:1.12;}
+  .title-wrap h1 .grad{background:linear-gradient(90deg,#2f5fd0,#7a4fd0 55%,#e8893a);
+       -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .title-wrap .sub{margin-top:7px;font-size:15px;color:#5b6478;}
+  .sign{background:#fff;border:1.5px solid #dfe5f5;border-radius:14px;padding:10px 20px;text-align:right;flex:none;
+        box-shadow:0 6px 18px rgba(47,95,208,.08);}
+  .sign .who{font-size:18px;font-weight:800;color:#2f5fd0;}
+  .sign .cls{font-size:13px;color:#7a84a3;margin-top:2px;}
+
+  /* ===== 三栏 ===== */
+  main{flex:1 1 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;min-height:0;}
+  .col{background:#fff;border:1px solid #e6eaf6;border-radius:20px;padding:17px 18px 15px;
+       display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(28,35,51,.06);min-height:0;}
+  .col-head{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:13px;flex:none;
+            border-bottom:2px dashed #e8ecf7;}
+  .ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .col-head .name{font-size:22px;font-weight:900;line-height:1.15;}
+  .col-head .en{font-size:11px;letter-spacing:2px;color:#9aa3bd;font-weight:700;margin-top:3px;}
+  .c1 .ico{background:linear-gradient(135deg,#3f74e0,#2f5fd0);} .c1 .name{color:#2f5fd0;}
+  .c2 .ico{background:linear-gradient(135deg,#8d63e0,#7a4fd0);} .c2 .name{color:#7a4fd0;}
+  .c3 .ico{background:linear-gradient(135deg,#f09a4d,#e8893a);} .c3 .name{color:#e07a26;}
+
+  .cards{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;}
+  .card{flex:1 1 0;border-radius:13px;padding:9px 14px;display:flex;gap:12px;align-items:center;overflow:hidden;}
+  .c1 .card{background:#f1f5ff;} .c2 .card{background:#f5f1ff;} .c3 .card{background:#fff5ec;}
+  .num{font-size:13px;font-weight:900;width:26px;height:26px;border-radius:8px;flex:none;
+       display:flex;align-items:center;justify-content:center;color:#fff;}
+  .c1 .num{background:#2f5fd0;} .c2 .num{background:#7a4fd0;} .c3 .num{background:#e8893a;}
+  .card h3{font-size:16px;font-weight:800;margin-bottom:2px;line-height:1.25;}
+  .card p{font-size:12.5px;color:#5b6478;line-height:1.4;}
+
+  /* ===== 底部链路 ===== */
+  footer{flex:none;margin-top:14px;background:linear-gradient(90deg,#2f5fd0,#7a4fd0 55%,#e8893a);
+         border-radius:14px;padding:11px 24px;display:flex;align-items:center;justify-content:center;gap:15px;
+         color:#fff;font-size:16px;font-weight:800;letter-spacing:.5px;}
+  footer .arrow{opacity:.85;font-weight:900;}
+  footer .small{font-weight:600;font-size:13px;opacity:.92;}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <header>
+    <div class="title-wrap">
+      <div class="kicker">新媒体技术应用 · 课程知识地图</div>
+      <h1>一张图看懂<span class="grad">「创作 — 体验 — 变现」</span>全链路</h1>
+      <div class="sub">13 个核心知识点 · 按“内容生产 — 沉浸体验 — 运营变现”主线归纳</div>
+    </div>
+    <div class="sign">
+      <div class="who">整理：马东仪</div>
+      <div class="cls">26 市营升本 1 班</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ① 内容生产 -->
+    <section class="col c1">
+      <div class="col-head">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <div><div class="name">内容生产</div><div class="en">AI CREATION</div></div>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="num">1</div><div><h3>AIGC 写作与提示词</h3><p>用 Kimi / 豆包生成文案，提示词越具体结果越可用。</p></div></div>
+        <div class="card"><div class="num">2</div><div><h3>AI 绘图与视觉设计</h3><p>即梦 / LOVART 文生图、图生图，快速产出海报素材。</p></div></div>
+        <div class="card"><div class="num">3</div><div><h3>AI 音乐生成</h3><p>输入主题与风格，生成短视频背景音乐和原创歌曲。</p></div></div>
+        <div class="card"><div class="num">4</div><div><h3>视频剪辑与导出</h3><p>剪辑合成、加字幕特效，压缩为 MP4（H.264）便于上传。</p></div></div>
+        <div class="card"><div class="num">5</div><div><h3>图文排版设计</h3><p>创客贴 / Canva 模板化排版，统一字体、配色与留白。</p></div></div>
+      </div>
+    </section>
+
+    <!-- ② 沉浸体验 -->
+    <section class="col c2">
+      <div class="col-head">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg></div>
+        <div><div class="name">沉浸体验</div><div class="en">AR / VR</div></div>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="num">6</div><div><h3>AR 增强现实</h3><p>虚实叠加、实时交互；现实还在，只是多了一层数字内容。</p></div></div>
+        <div class="card"><div class="num">7</div><div><h3>AR 常见类型</h3><p>图像 AR、面部 AR（试妆滤镜）、平面 AR、身体 AR、试戴。</p></div></div>
+        <div class="card"><div class="num">8</div><div><h3>零代码 AR 与 WebAR</h3><p>kivicube 拖拽制作，网页 / 小程序扫码即用，无需装 App。</p></div></div>
+        <div class="card"><div class="num">9</div><div><h3>VR 与全景漫游</h3><p>VR“进去了”，戴头显强沉浸；720yun 制作全景校园漫游。</p></div></div>
+      </div>
+    </section>
+
+    <!-- ③ 运营变现 -->
+    <section class="col c3">
+      <div class="col-head">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <div><div class="name">运营变现</div><div class="en">GROWTH &amp; MONETIZATION</div></div>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="num">10</div><div><h3>社交裂变传播</h3><p>发体验短视频 + 评论区放二维码，引导扫码、入坑与转发。</p></div></div>
+        <div class="card"><div class="num">11</div><div><h3>数据复盘</h3><p>记录扫码量、赞评与 24h 数据；扫码比点赞更接近真实转化。</p></div></div>
+        <div class="card"><div class="num">12</div><div><h3>营销案例：AR 吧唧</h3><p>谷子经济加持，打通“晒图→好奇→扫码→入坑→复购”链路。</p></div></div>
+        <div class="card"><div class="num">13</div><div><h3>商业提案与报价</h3><p>识别物料 + 叠加内容 + 传播钩子；成本≈0，按设计工时报价。</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>AI 生产内容</span><span class="arrow">→</span>
+    <span>AR / VR 沉浸体验</span><span class="arrow">→</span>
+    <span>扫码传播与转化变现</span>
+    <span class="small">｜ 从“做得出”到“传得开、能变现”的完整闭环</span>
+  </footer>
+
+</div>
+</body>
+</html>
